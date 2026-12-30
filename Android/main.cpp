@@ -7,9 +7,10 @@
 #include "Includes/curl.h"
 #include <dlfcn.h>
 
-#define URL_PROTOCOL_HTTP _("https")
-#define URL_HOST _("api.novafn.dev")
-#define URL_PORT std::string()
+#define URL_PROTOCOL_HTTP _("http")
+#define URL_HOST _("127.0.0.1")
+#define URL_PORT _("3552")
+
 
 install_hook_name(curl_easy_setopt, void*, void* curl, int option, void* arg)
 {
