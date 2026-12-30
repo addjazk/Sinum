@@ -1,0 +1,17 @@
+name: Build Sinum
+on: [workflow_dispatch]
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set Port 3552
+        shell: powershell
+        run: Get-ChildItem -Recurse -Include *.cpp,*.h | ForEach-Object { (Get-Content $_.FullName) -replace '3551', '3552' | Set-Content $_.FullName }
+      - uses: microsoft/setup-msbuild@v2
+      - name: Build
+        run: msbuild Windows/Sinum.sln /p:Configuration=Release /p:Platform=x64
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Sinum-DLL
+          path: "**/Release/*.dll"
