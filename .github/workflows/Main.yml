@@ -14,12 +14,13 @@ jobs:
           ndk-version: r25c
 
       - name: Build libSinum.so
+        working-directory: ./Android
         run: |
-          ndk-build NDK_PROJECT_PATH=./Android APP_BUILD_SCRIPT=./Android/Android.mk NDK_APPLICATION_MK=./Android/Application.mk
+          mv main.cpp Main.cpp 2>/dev/null || true
+          ndk-build NDK_PROJECT_PATH=. APP_BUILD_SCRIPT=Android.mk NDK_APPLICATION_MK=Application.mk
 
       - name: Upload Android Sinum
         uses: actions/upload-artifact@v4
         with:
           name: libSinum-Android
           path: Android/libs/arm64-v8a/*.so
-
